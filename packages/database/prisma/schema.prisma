@@ -1,0 +1,179 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ==========================================
+// Multi-tenant: Empresa & Usuários
+// ==========================================
+
+model Company {
+  id        String   @id @default(cuid())
+  name      String
+  cnpj      String?  @unique
+  phone     String?
+  email     String?
+  address   String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  users         User[]
+  customers     Customer[]
+  vehicles      Vehicle[]
+  serviceOrders ServiceOrder[]
+  products      Product[]
+  services      Service[]
+}
+
+enum UserRole {
+  ADMIN
+  MANAGER
+  RECEPTION
+  MECHANIC
+  FINANCE
+}
+
+model User {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String
+  email     String   @unique
+  password  String
+  role      UserRole @default(RECEPTION)
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  assignedOrders ServiceOrder[] @relation("ResponsibleOrders")
+}
+
+// ==========================================
+// Operacional: Clientes, Veículos & O.S.
+// ==========================================
+
+model Customer {
+  id        String   @id @default(cuid())
+  companyId String
+  company   Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name      String
+  document  String?  // CPF ou CNPJ
+  phone     String?
+  email     String?
+  address   String?
+  active    Boolean  @default(true)
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  vehicles      Vehicle[]
+  serviceOrders ServiceOrder[]
+
+  @@index([companyId])
+}
+
+model Vehicle {
+  id         String   @id @default(cuid())
+  companyId  String
+  company    Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  customerId String
+  customer   Customer @relation(fields: [customerId], references: [id], onDelete: Cascade)
+  plate      String
+  brand      String
+  model      String
+  year       Int?
+  color      String?
+  vin        String?  // Chassi
+  mileage    Int?     // Quilometragem
+  createdAt  DateTime @default(now())
+  updatedAt  DateTime @updatedAt
+
+  serviceOrders ServiceOrder[]
+
+  @@unique([companyId, plate])
+  @@index([companyId])
+}
+
+enum OrderStatus {
+  WAITING    // Aguardando aprovação
+  APPROVED   // Aprovado
+  DENIED     // Negado
+  DELIVERED  // Entregue
+}
+
+model ServiceOrder {
+  id            String      @id @default(cuid())
+  companyId     String
+  company       Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  number        Int
+  customerId    String
+  customer      Customer    @relation(fields: [customerId], references: [id])
+  vehicleId     String
+  vehicle       Vehicle     @relation(fields: [vehicleId], references: [id])
+  responsibleId String?
+  responsible   User?       @relation("ResponsibleOrders", fields: [responsibleId], references: [id])
+  status        OrderStatus @default(WAITING)
+  location      String      @default("OFICINA") // Etapa/Localização do Kanban
+  complaint     String?     // Relato do cliente
+  diagnosis     String?     // Diagnóstico técnico
+  dueDate       DateTime?   // Previsão de entrega
+  deliveredAt   DateTime?
+  totalAmount   Decimal     @default(0) @db.Decimal(10, 2)
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  items ServiceOrderItem[]
+
+  @@unique([companyId, number])
+  @@index([companyId, status])
+}
+
+model ServiceOrderItem {
+  id             String       @id @default(cuid())
+  serviceOrderId String
+  serviceOrder   ServiceOrder @relation(fields: [serviceOrderId], references: [id], onDelete: Cascade)
+  type           String       // "PRODUCT" | "SERVICE"
+  description    String
+  quantity       Decimal      @default(1) @db.Decimal(10, 2)
+  unitPrice      Decimal      @db.Decimal(10, 2)
+  totalPrice     Decimal      @db.Decimal(10, 2)
+}
+
+// ==========================================
+// Catálogo: Produtos & Serviços
+// ==========================================
+
+model Product {
+  id          String   @id @default(cuid())
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  sku         String?
+  name        String
+  brand       String?
+  costPrice   Decimal  @default(0) @db.Decimal(10, 2)
+  salePrice   Decimal  @default(0) @db.Decimal(10, 2)
+  stock       Decimal  @default(0) @db.Decimal(10, 2)
+  minStock    Decimal  @default(0) @db.Decimal(10, 2)
+  unit        String   @default("UN")
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([companyId])
+}
+
+model Service {
+  id          String   @id @default(cuid())
+  companyId   String
+  company     Company  @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  name        String
+  description String?
+  price       Decimal  @default(0) @db.Decimal(10, 2)
+  workUnits   Decimal  @default(1) @db.Decimal(10, 2) // Tempário
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  @@index([companyId])
+}
