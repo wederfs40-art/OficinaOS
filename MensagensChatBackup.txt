@@ -50,6 +50,12 @@ Repositório: https://github.com/wederfs40-art/OficinaOS
    - Verificado que Java 21 está instalado, mas o Android SDK não
      está instalado no PATH deste PC, impossibilitando a geração
      local do `.apk` neste momento.
-   - Configurado workflow `.github/workflows/android-apk.yml` para
-     automação de build Android na nuvem quando o projeto Gradle/Kotlin
-     for inicializado em `apps/android`.
+   - Configurado workflow `.github/workflows/android-apk.yml`.
+   - Commit `2a10b9f`: Inicializado projeto Expo (React Native +
+     TypeScript) em `apps/android` com `App.tsx` (lista de O.S.
+     conectada à API `/api/service-orders`) e `eas.json` configurado
+     para gerar `.apk` na nuvem (`eas build -p android --profile preview`).
+
+6. VALIDAÇÃO NO NAVEGADOR
+   - Servidor local validado em `http://localhost:3000/dashboard`,
+     `/kanban` e `/clientes` (HTTP 200, todas as telas renderizando).
