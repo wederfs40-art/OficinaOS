@@ -25,4 +25,6 @@ npm run dev
 - [x] Layout base do ERP (`ErpShell`) e Dashboard (`/dashboard`)
 - [x] Módulos operacionais: Clientes (`/clientes`), Veículos (`/veiculos`), Ordens de Serviço (`/os`) e Kanban OS (`/kanban`)
 - [x] Catálogo e Financeiro: Produtos (`/produtos`), Serviços (`/servicos`), Financeiro (`/financeiro`), Caixa (`/caixa`) e PDV (`/pdv`)
-- [ ] Próximos módulos: Agenda (`/calendario`), Relatórios Contábeis (DRE/Balancete), Configurações (`/configuracoes`) e App Android (`apps/android`)
+- [x] Agenda (`/calendario`), DRE (`/relatorios/dre`), Configurações (`/configuracoes`) e API REST base (`/api/health`, `/api/service-orders`)
+- [x] Documentação base do Módulo Android (`apps/android/README.md`)
+- [ ] Próximos passos: Conectar PostgreSQL (`prisma db push`), CRUD completo com banco, e inicializar projeto Kotlin em `apps/android`
