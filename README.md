@@ -19,6 +19,10 @@ npm install
 npm run dev
 ```
 
+- `MensagensChatBackup.txt`: Histórico resumido de todo o diálogo e decisões do projeto.
+- `PROMPT_CONTINUIDADE.txt`: Prompt pronto para continuar o projeto em outro PC/notebook.
+- `.github/workflows/android-apk.yml`: Workflow de build automático do APK Android na nuvem.
+
 ## Progresso
 
 - [x] Estrutura de monorepo e schema inicial Prisma (`Company`, `User`, `Customer`, `Vehicle`, `ServiceOrder`, `Product`, `Service`)

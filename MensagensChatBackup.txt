@@ -1,0 +1,55 @@
+====================================================================
+BACKUP DO DIÁLOGO — PROJETO OficinaOS
+Data: 2026-12-17
+Repositório: https://github.com/wederfs40-art/OficinaOS
+====================================================================
+
+1. OBJETIVO INICIAL
+   O usuário solicitou a criação de um sistema idêntico ao "Oficina
+   Integrada" (https://app.oficinaintegrada.com.br/), fornecendo
+   acesso trial para mapeamento dos recursos e o repositório GitHub
+   `wederfs40-art/OficinaOS`.
+
+2. MAPEAMENTO DO SISTEMA
+   O navegador mapeou 31 módulos no menu lateral e 33 itens de
+   configuração, incluindo: Dashboard personalizável, Clientes,
+   Veículos, Ordens de Serviço, Kanban OS, Orçamento simples, Agenda,
+   Financeiro, Caixa, Fiscal (NF-e/NFC-e/NFS-e), Notas de Compra,
+   PDV, Produtos, Serviços, Fornecedores, Cotações, CRM, Relatórios
+   (DRE, Balancete, NPS), Contratos, Central de Comando e
+   Configurações.
+
+3. DECISÕES DE ARQUITETURA
+   - Monorepo em `d:\weder\IAs\Antigravit\Projetos_Antigravit\OficinaOS`:
+     * `apps/web`: Next.js (App Router), TypeScript, Tailwind CSS.
+     * `packages/database`: Prisma ORM + PostgreSQL (multi-empresa).
+     * `apps/android`: Módulo mobile para celular/tablet (pátio).
+     * `docs`: Documentação técnica (`ARCHITECTURE.md`).
+   - Criado `PROMPT_CONTINUIDADE.txt` para permitir continuar o
+     projeto em qualquer outro PC/notebook mantendo a coerência.
+
+4. ENTREGAS REALIZADAS E COMMITADAS NO GITHUB
+   - Commit `1dcfe99`: Estrutura inicial do monorepo, Prisma schema,
+     Dashboard (`/dashboard`) e documentação inicial.
+   - Commit `f7bc721`: Módulos operacionais (`/clientes`, `/veiculos`,
+     `/os`, `/kanban`).
+   - Commit `c465ef8`: Adicionado `PROMPT_CONTINUIDADE.txt`.
+   - Commit `116e545`: Catálogo e Financeiro (`/produtos`, `/servicos`,
+     `/financeiro`, `/caixa`, `/pdv`).
+   - Commit `a3ca091`: Agenda (`/calendario`), DRE (`/relatorios/dre`),
+     Configurações (`/configuracoes`), API REST base (`/api/health`,
+     `/api/service-orders`) e documentação `apps/android/README.md`.
+   - Commit `c9059b5`: Todas as telas restantes do menu lateral
+     (`/orcamentos-simples`, `/fiscal`, `/notas-compra`,
+     `/fornecedores`, `/fornecedores/cotacoes`, `/crm/acompanhamentos`,
+     `/crm/envios-automaticos`, `/relatorios/financeiro`,
+     `/relatorios/rel-balancete`, `/questionarios`, `/contratos`,
+     `/central-comando`), totalizando 31 rotas validadas com build.
+
+5. MÓDULO ANDROID (APK)
+   - Verificado que Java 21 está instalado, mas o Android SDK não
+     está instalado no PATH deste PC, impossibilitando a geração
+     local do `.apk` neste momento.
+   - Configurado workflow `.github/workflows/android-apk.yml` para
+     automação de build Android na nuvem quando o projeto Gradle/Kotlin
+     for inicializado em `apps/android`.
