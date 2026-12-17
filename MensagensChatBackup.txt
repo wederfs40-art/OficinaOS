@@ -56,6 +56,9 @@ Repositório: https://github.com/wederfs40-art/OficinaOS
      conectada à API `/api/service-orders`) e `eas.json` configurado
      para gerar `.apk` na nuvem (`eas build -p android --profile preview`).
 
-6. VALIDAÇÃO NO NAVEGADOR
+6. VALIDAÇÃO NO NAVEGADOR E INTERATIVIDADE
    - Servidor local validado em `http://localhost:3000/dashboard`,
      `/kanban` e `/clientes` (HTTP 200, todas as telas renderizando).
+   - Adicionado modal funcional de "Novo Cliente" (criar, alternar
+     status e excluir) em `/clientes` e abas/formulários interativos
+     em `/configuracoes`.
