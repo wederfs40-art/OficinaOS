@@ -2,18 +2,53 @@
 
 import React, { useState } from "react";
 import { ErpShell } from "@/components/layout/ErpShell";
-import { Plus, ArrowUpCircle, ArrowDownCircle, DollarSign } from "lucide-react";
+import { Plus, ArrowUpCircle, ArrowDownCircle, DollarSign, X } from "lucide-react";
 
-const mockEntries = [
+interface FinanceEntry {
+  id: string;
+  type: "RECEIVABLE" | "PAYABLE";
+  description: string;
+  due: string;
+  amount: number;
+  status: string;
+}
+
+const initialEntries: FinanceEntry[] = [
   { id: "1", type: "RECEIVABLE", description: "O.S. #1042 - Carlos Silva", due: "Hoje", amount: 1850.0, status: "ABERTO" },
   { id: "2", type: "PAYABLE", description: "Fornecedor AutoPeças Sul", due: "Amanhã", amount: 1120.0, status: "ABERTO" },
   { id: "3", type: "RECEIVABLE", description: "O.S. #1035 - Ana Paula", due: "15/12/2026", amount: 640.0, status: "PAGO" },
 ];
 
 export default function FinanceiroPage() {
+  const [entries, setEntries] = useState<FinanceEntry[]>(initialEntries);
   const [tab, setTab] = useState<"ALL" | "RECEIVABLE" | "PAYABLE">("ALL");
+  const [modalOpen, setModalOpen] = useState(false);
 
-  const filtered = mockEntries.filter((e) => tab === "ALL" || e.type === tab);
+  const [type, setType] = useState<"RECEIVABLE" | "PAYABLE">("RECEIVABLE");
+  const [description, setDescription] = useState("");
+  const [due, setDue] = useState("Hoje");
+  const [amount, setAmount] = useState("");
+
+  const filtered = entries.filter((e) => tab === "ALL" || e.type === tab);
+
+  const handleCreate = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!description.trim()) return;
+    setEntries([
+      {
+        id: String(Date.now()),
+        type,
+        description: description.trim(),
+        due: due.trim() || "Hoje",
+        amount: Number(amount) || 0,
+        status: "ABERTO",
+      },
+      ...entries,
+    ]);
+    setDescription("");
+    setAmount("");
+    setModalOpen(false);
+  };
 
   return (
     <ErpShell>
@@ -23,7 +58,7 @@ export default function FinanceiroPage() {
             <h1 className="text-2xl font-bold text-slate-900">Financeiro</h1>
             <p className="text-sm text-slate-500">Contas a pagar, contas a receber, fluxo de caixa e indicadores</p>
           </div>
-          <button className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700">
+          <button onClick={() => setModalOpen(true)} className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700">
             <Plus className="h-4 w-4" />
             Novo Lançamento
           </button>
@@ -101,6 +136,46 @@ export default function FinanceiroPage() {
           </table>
         </div>
       </div>
+
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="text-lg font-bold text-slate-900">Novo Lançamento</h2>
+              <button onClick={() => setModalOpen(false)} className="rounded p-1 text-slate-400 hover:bg-slate-100">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <form onSubmit={handleCreate} className="mt-4 space-y-3">
+              <div>
+                <label className="block text-xs font-semibold text-slate-600">Tipo</label>
+                <select value={type} onChange={(e) => setType(e.target.value as "RECEIVABLE" | "PAYABLE")} className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500">
+                  <option value="RECEIVABLE">Conta a Receber (+)</option>
+                  <option value="PAYABLE">Conta a Pagar (-)</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600">Descrição *</label>
+                <input required value={description} onChange={(e) => setDescription(e.target.value)} placeholder="Ex: Pagamento O.S. #1045" className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+              </div>
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">Vencimento</label>
+                  <input value={due} onChange={(e) => setDue(e.target.value)} className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">Valor (R$)</label>
+                  <input type="number" step="0.01" required value={amount} onChange={(e) => setAmount(e.target.value)} placeholder="0.00" className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+                </div>
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setModalOpen(false)} className="rounded-md border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">Cancelar</button>
+                <button type="submit" className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Salvar Lançamento</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </ErpShell>
   );
 }

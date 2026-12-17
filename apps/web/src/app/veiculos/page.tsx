@@ -2,24 +2,68 @@
 
 import React, { useState } from "react";
 import { ErpShell } from "@/components/layout/ErpShell";
-import { Plus, Search, Camera, Car, MoreVertical } from "lucide-react";
+import { Plus, Search, Camera, Car, Trash2, X } from "lucide-react";
 
-const mockVehicles = [
+interface Vehicle {
+  id: string;
+  plate: string;
+  brand: string;
+  model: string;
+  year: number;
+  color: string;
+  customer: string;
+  mileage: number;
+}
+
+const initialVehicles: Vehicle[] = [
   { id: "1", plate: "ABC-1D23", brand: "Honda", model: "Civic EXL", year: 2020, color: "Prata", customer: "Carlos Silva", mileage: 54200 },
   { id: "2", plate: "XYZ-9A87", brand: "Volkswagen", model: "Gol 1.6", year: 2018, color: "Branco", customer: "Maria Oliveira", mileage: 81400 },
   { id: "3", plate: "KLM-4F56", brand: "Toyota", model: "Corolla XEi", year: 2022, color: "Preto", customer: "Roberto Santos", mileage: 32100 },
 ];
 
 export default function VeiculosPage() {
+  const [vehicles, setVehicles] = useState<Vehicle[]>(initialVehicles);
   const [query, setQuery] = useState("");
+  const [modalOpen, setModalOpen] = useState(false);
 
-  const filtered = mockVehicles.filter(
+  const [plate, setPlate] = useState("");
+  const [brand, setBrand] = useState("");
+  const [model, setModel] = useState("");
+  const [year, setYear] = useState("2022");
+  const [color, setColor] = useState("");
+  const [customer, setCustomer] = useState("");
+  const [mileage, setMileage] = useState("0");
+
+  const filtered = vehicles.filter(
     (v) =>
       v.plate.toLowerCase().includes(query.toLowerCase()) ||
       v.model.toLowerCase().includes(query.toLowerCase()) ||
       v.brand.toLowerCase().includes(query.toLowerCase()) ||
       v.customer.toLowerCase().includes(query.toLowerCase())
   );
+
+  const handleCreate = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!plate.trim() || !model.trim()) return;
+    const item: Vehicle = {
+      id: String(Date.now()),
+      plate: plate.trim().toUpperCase(),
+      brand: brand.trim() || "Outra",
+      model: model.trim(),
+      year: Number(year) || 2022,
+      color: color.trim() || "Prata",
+      customer: customer.trim() || "Cliente Balcão",
+      mileage: Number(mileage) || 0,
+    };
+    setVehicles([item, ...vehicles]);
+    setPlate("");
+    setBrand("");
+    setModel("");
+    setColor("");
+    setCustomer("");
+    setMileage("0");
+    setModalOpen(false);
+  };
 
   return (
     <ErpShell>
@@ -30,11 +74,17 @@ export default function VeiculosPage() {
             <p className="text-sm text-slate-500">Frota cadastrada, placas e histórico de atendimentos</p>
           </div>
           <div className="flex items-center gap-2">
-            <button className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50">
+            <button
+              onClick={() => setQuery("ABC")}
+              className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-700 hover:bg-slate-50"
+            >
               <Camera className="h-4 w-4 text-blue-600" />
               Leitor de placa
             </button>
-            <button className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700">
+            <button
+              onClick={() => setModalOpen(true)}
+              className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-medium text-white hover:bg-blue-700"
+            >
               <Plus className="h-4 w-4" />
               Novo Veículo
             </button>
@@ -86,8 +136,12 @@ export default function VeiculosPage() {
                   </td>
                   <td className="px-5 py-3.5 text-slate-700">{v.customer}</td>
                   <td className="px-5 py-3.5 text-right">
-                    <button className="rounded p-1 text-slate-400 hover:bg-slate-100 hover:text-slate-600">
-                      <MoreVertical className="h-4 w-4" />
+                    <button
+                      onClick={() => setVehicles(vehicles.filter((item) => item.id !== v.id))}
+                      className="rounded p-1 text-slate-400 hover:bg-red-50 hover:text-red-600"
+                      title="Excluir veículo"
+                    >
+                      <Trash2 className="h-4 w-4" />
                     </button>
                   </td>
                 </tr>
@@ -96,6 +150,57 @@ export default function VeiculosPage() {
           </table>
         </div>
       </div>
+
+      {modalOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
+          <div className="w-full max-w-md rounded-xl bg-white p-6 shadow-lg">
+            <div className="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 className="text-lg font-bold text-slate-900">Novo Veículo</h2>
+              <button onClick={() => setModalOpen(false)} className="rounded p-1 text-slate-400 hover:bg-slate-100">
+                <X className="h-5 w-5" />
+              </button>
+            </div>
+            <form onSubmit={handleCreate} className="mt-4 space-y-3">
+              <div className="grid grid-cols-2 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">Placa *</label>
+                  <input required value={plate} onChange={(e) => setPlate(e.target.value)} placeholder="ABC-1D23" className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm uppercase outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">Marca</label>
+                  <input value={brand} onChange={(e) => setBrand(e.target.value)} placeholder="Honda" className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600">Modelo *</label>
+                <input required value={model} onChange={(e) => setModel(e.target.value)} placeholder="Civic EXL" className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+              </div>
+              <div className="grid grid-cols-3 gap-3">
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">Ano</label>
+                  <input type="number" value={year} onChange={(e) => setYear(e.target.value)} className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">Cor</label>
+                  <input value={color} onChange={(e) => setColor(e.target.value)} placeholder="Prata" className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+                </div>
+                <div>
+                  <label className="block text-xs font-semibold text-slate-600">Km</label>
+                  <input type="number" value={mileage} onChange={(e) => setMileage(e.target.value)} className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+                </div>
+              </div>
+              <div>
+                <label className="block text-xs font-semibold text-slate-600">Proprietário</label>
+                <input value={customer} onChange={(e) => setCustomer(e.target.value)} placeholder="Nome do cliente" className="mt-1 w-full rounded-md border border-slate-200 px-3 py-2 text-sm outline-none focus:border-blue-500" />
+              </div>
+              <div className="flex justify-end gap-2 pt-2">
+                <button type="button" onClick={() => setModalOpen(false)} className="rounded-md border border-slate-200 px-4 py-2 text-sm font-medium text-slate-600 hover:bg-slate-50">Cancelar</button>
+                <button type="submit" className="rounded-md bg-blue-600 px-4 py-2 text-sm font-medium text-white hover:bg-blue-700">Salvar Veículo</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      )}
     </ErpShell>
   );
 }

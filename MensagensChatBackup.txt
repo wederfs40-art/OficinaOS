@@ -59,6 +59,7 @@ Repositório: https://github.com/wederfs40-art/OficinaOS
 6. VALIDAÇÃO NO NAVEGADOR E INTERATIVIDADE
    - Servidor local validado em `http://localhost:3000/dashboard`,
      `/kanban` e `/clientes` (HTTP 200, todas as telas renderizando).
-   - Adicionado modal funcional de "Novo Cliente" (criar, alternar
-     status e excluir) em `/clientes` e abas/formulários interativos
-     em `/configuracoes`.
+   - Adicionados modais e cadastros funcionais em `/clientes`,
+     `/veiculos`, `/os`, `/produtos`, `/servicos`, `/financeiro`,
+     `/calendario`, `/orcamentos-simples` e abas interativas em
+     `/configuracoes`.
