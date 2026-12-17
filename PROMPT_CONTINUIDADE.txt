@@ -1,0 +1,30 @@
+====================================================================
+PROMPT DE CONTINUIDADE — PROJETO OficinaOS
+====================================================================
+Cole este prompt ao abrir o repositório OficinaOS em outro PC/notebook
+para continuar o desenvolvimento mantendo 100% de coerência.
+====================================================================
+
+Estou desenvolvendo o projeto **OficinaOS** (ERP completo para oficinas
+mecânicas, Web + Android, inspirado no Oficina Integrada).
+
+Repositório: https://github.com/wederfs40-art/OficinaOS
+
+Antes de qualquer alteração, leia:
+1. `README.md` (estado atual e checklist de módulos concluídos)
+2. `docs/ARCHITECTURE.md` (arquitetura multi-tenant e rotas)
+3. `packages/database/prisma/schema.prisma` (modelos de dados)
+4. `apps/web/src/config/navigation.ts` (menu lateral e rotas)
+
+Regras obrigatórias de trabalho:
+- Sempre responder e comentar em Português do Brasil (pt-BR).
+- Manter a estrutura de monorepo (`apps/web`, `apps/android`, `packages/database`, `docs`).
+- Usar o layout padrão `ErpShell` (`apps/web/src/components/layout/ErpShell.tsx`).
+- A cada etapa concluída:
+  1. Validar o build (`npm run build` em `apps/web`).
+  2. Atualizar o `README.md` e `docs/ARCHITECTURE.md` (e este `PROMPT_CONTINUIDADE.txt` se houver mudança de fase).
+  3. Fazer `git add .`, `git commit -m "..."` e `git push` para `origin main`.
+
+Próxima tarefa:
+Verifique o checklist no `README.md` e continue exatamente a partir do
+primeiro item pendente, mantendo o padrão visual e técnico já adotado.
