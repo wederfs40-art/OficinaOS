@@ -27,4 +27,5 @@ npm run dev
 - [x] Catálogo e Financeiro: Produtos (`/produtos`), Serviços (`/servicos`), Financeiro (`/financeiro`), Caixa (`/caixa`) e PDV (`/pdv`)
 - [x] Agenda (`/calendario`), DRE (`/relatorios/dre`), Configurações (`/configuracoes`) e API REST base (`/api/health`, `/api/service-orders`)
 - [x] Documentação base do Módulo Android (`apps/android/README.md`)
-- [ ] Próximos passos: Conectar PostgreSQL (`prisma db push`), CRUD completo com banco, e inicializar projeto Kotlin em `apps/android`
+- [x] Telas complementares: Orçamentos (`/orcamentos-simples`), Fiscal (`/fiscal`), Notas de Compra (`/notas-compra`), Fornecedores (`/fornecedores`), Cotações (`/fornecedores/cotacoes`), CRM (`/crm/*`), Relatórios (`/relatorios/*`), NPS (`/questionarios`), Contratos (`/contratos`) e Central de Comando (`/central-comando`)
+- [ ] Próximos passos: Conectar PostgreSQL (`prisma db push`), CRUD completo com banco, autenticação e inicializar projeto Kotlin em `apps/android`
