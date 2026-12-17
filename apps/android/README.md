@@ -1,17 +1,17 @@
-# OficinaOS — Módulo Android (`apps/android`)
+# OficinaOS — App Android (`apps/android`)
 
-Aplicativo mobile nativo (Kotlin + Jetpack Compose) para uso no pátio da oficina por mecânicos e recepção.
+Aplicativo mobile em **Expo (React Native + TypeScript)** para celulares e tablets Android da oficina.
 
-## Funcionalidades Planejadas
-- **Login & Troca de Empresa** via API do `OficinaOS` (`apps/web`).
-- **Leitura de Placa (OCR)** pela câmera do celular para abertura rápida de O.S.
-- **Checklist Fotográfico** de entrada e saída do veículo.
-- **Kanban / Minhas O.S.** para acompanhamento em tempo real pelos mecânicos.
+## Como rodar em desenvolvimento
+```bash
+cd apps/android
+npx expo start
+```
 
-## Integração com a API
-Base URL padrão em desenvolvimento local (emulador Android):
-`http://10.0.2.2:3000/api/`
-
-Endpoints iniciais disponíveis:
-- `GET /api/health`
-- `GET /api/service-orders`
+## Como gerar o `.apk` na nuvem (sem precisar de Android Studio)
+```bash
+npm install -g eas-cli
+eas login
+eas build -p android --profile preview
+```
+Ao finalizar, o EAS gera o link direto para download do `.apk`.
